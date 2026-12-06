@@ -1,0 +1,206 @@
+/* Global variables */
+:root {
+    --background: #080e18;
+    --surface: #172233;
+    --border: #243449;
+    --primary: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --success: #4ade80;
+    --danger: #ef4444;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.app-header h1 span {
+    color: var(--text);
+}
+
+/* Connection status */
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--success);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.connection-status.offline {
+    color: var(--danger);
+}
+
+/* Main container */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+/* Welcome section */
+.welcome {
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Weekly summary */
+.summary h3,
+.recent-activity h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+}
+
+/* Primary button */
+.primary-button {
+    width: 100%;
+    padding: 15px;
+    margin: 24px 0;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary);
+    color: var(--background);
+    font-size: 16px;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+.primary-button:hover {
+    opacity: 0.85;
+}
+
+/* Recent activity */
+.empty-state {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.empty-state p {
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.empty-state small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--background);
+    border-top: 1px solid var(--border);
+    padding: 16px 10px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 8px;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Keyboard accessibility */
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* Desktop responsiveness */
+@media (min-width: 768px) {
+    .app-header {
+        padding: 20px 40px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .container {
+        padding-top: 40px;
+    }
+}

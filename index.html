@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#080e18">
+
+    <meta name="description"
+        content="TriTrack - Fitness and Triathlon Companion">
 
     <title>TriTrack - Fitness & Triathlon Companion</title>
 
@@ -12,80 +19,405 @@
 
 <body>
 
-    <header class="app-header">
-        <h1>Tri<span>Track</span></h1>
+    <!-- APPLICATION HEADER -->
 
-        <div class="connection-status" id="connection-status">
+    <header class="app-header">
+
+        <div class="logo">
+            <h1>TriTrack</h1>
+            <p>Fitness & Triathlon Companion</p>
+        </div>
+
+        <div id="connection-status"
+            class="connection-status online">
+
             <span class="status-dot"></span>
             <span id="status-text">Online</span>
+
         </div>
+
     </header>
+
 
     <main class="container">
 
-        <section class="welcome">
-            <h2>Training overview</h2>
-            <p>Every session counts.</p>
+        <!-- =========================
+             DASHBOARD VIEW
+        ========================== -->
+
+        <section id="dashboard-view"
+            class="view active-view">
+
+            <div class="welcome-section">
+
+                <h2>Welcome, Athlete!</h2>
+
+                <p>Track your training. Improve your performance.</p>
+
+            </div>
+
+
+            <section class="summary-section">
+
+                <h2>Weekly Summary</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🏆</span>
+                        <p>Total Workouts</p>
+                        <h3 id="total-workouts">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">⏱️</span>
+                        <p>Total Duration</p>
+                        <h3 id="total-duration">0 min</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">📍</span>
+                        <p>Total Distance</p>
+                        <h3 id="total-distance">0 km</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🏊</span>
+                        <p>Swimming Distance</p>
+                        <h3 id="total-swimming">0 m</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <button type="button"
+                class="primary-button"
+                id="add-workout-btn">
+
+                + Add Workout
+
+            </button>
+
+
+            <section class="recent-section">
+
+                <h2>Recent Workouts</h2>
+
+                <div id="recent-workouts">
+
+                    <div class="empty-state">
+                        <p>No workouts recorded yet.</p>
+                        <p>Start tracking your training today!</p>
+                    </div>
+
+                </div>
+
+            </section>
+
         </section>
 
-        <section class="summary">
-            <h3>This week</h3>
+
+        <!-- =========================
+             ADD / EDIT WORKOUT VIEW
+        ========================== -->
+
+        <section id="add-workout-view" class="view">
+
+            <h2 id="workout-form-title">Add Workout</h2>
+
+            <form id="workout-form" class="workout-form">
+
+                <!-- Sport Type -->
+
+                <div class="form-group">
+
+                    <label for="sport">Sport Type</label>
+
+                    <select id="sport" name="sport" required>
+
+                        <option value="running">🏃 Running</option>
+
+                        <option value="cycling">🚴 Cycling</option>
+
+                        <option value="swimming">🏊 Swimming</option>
+
+                        <option value="gym">🏋️ Gym</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Workout Date -->
+
+                <div class="form-group">
+
+                    <label for="workout-date">Workout Date</label>
+
+                    <input type="date"
+                        id="workout-date"
+                        name="date"
+                        required>
+
+                </div>
+
+
+                <!-- Duration -->
+
+                <div class="form-group">
+
+                    <label for="duration">Duration (minutes)</label>
+
+                    <input type="number"
+                        id="duration"
+                        name="duration"
+                        min="1"
+                        step="1"
+                        placeholder="e.g. 45"
+                        required>
+
+                </div>
+
+
+                <!-- Distance -->
+
+                <div class="form-group" id="distance-group">
+
+                    <label for="distance" id="distance-label">
+                        Distance (km)
+                    </label>
+
+                    <input type="number"
+                        id="distance"
+                        name="distance"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 5"
+                        required>
+
+                </div>
+
+
+                <!-- Notes -->
+
+                <div class="form-group">
+
+                    <label for="notes">Notes (Optional)</label>
+
+                    <textarea id="notes"
+                        name="notes"
+                        rows="4"
+                        placeholder="How was your workout?"></textarea>
+
+                </div>
+
+
+                <!-- Form Buttons -->
+
+                <button type="submit"
+                    class="primary-button"
+                    id="save-workout-btn">
+
+                    Save Workout
+
+                </button>
+
+
+                <button type="button"
+                    class="secondary-button"
+                    id="cancel-workout-btn">
+
+                    Cancel
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =========================
+             WORKOUT HISTORY VIEW
+        ========================== -->
+
+        <section id="workouts-view" class="view">
+
+            <h2>Workout History</h2>
+
+            <div class="form-group">
+
+                <label for="sport-filter">Filter by Sport</label>
+
+                <select id="sport-filter">
+
+                    <option value="all">All Sports</option>
+
+                    <option value="running">🏃 Running</option>
+
+                    <option value="cycling">🚴 Cycling</option>
+
+                    <option value="swimming">🏊 Swimming</option>
+
+                    <option value="gym">🏋️ Gym</option>
+
+                </select>
+
+            </div>
+
+
+            <div id="workout-list">
+
+                <div class="empty-state">
+
+                    <p>No workouts found.</p>
+
+                    <p>Add a workout to start tracking your training.</p>
+
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                class="primary-button"
+                id="history-add-btn">
+
+                + Add Workout
+
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             WORKOUT DETAILS VIEW
+        ========================== -->
+
+        <section id="details-view" class="view">
+
+            <h2>Workout Details</h2>
+
+            <div id="workout-details">
+
+                <div class="empty-state">
+                    <p>No workout selected.</p>
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                class="secondary-button"
+                id="back-to-history-btn">
+
+                ← Back to History
+
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             STATISTICS VIEW
+        ========================== -->
+
+        <section id="statistics-view" class="view">
+
+            <h2>Training Statistics</h2>
+
+            <p>Monitor your overall training performance.</p>
 
             <div class="stats-grid">
 
-                <article class="stat-card">
-                    <p>Workouts</p>
-                    <h2 id="total-workouts">0</h2>
-                </article>
+                <div class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <p>Total Workouts</p>
+                    <h3 id="stats-workouts">0</h3>
+                </div>
 
-                <article class="stat-card">
-                    <p>Training time</p>
-                    <h2 id="total-duration">0 min</h2>
-                </article>
+                <div class="stat-card">
+                    <span class="stat-icon">⏱️</span>
+                    <p>Total Duration</p>
+                    <h3 id="stats-duration">0 min</h3>
+                </div>
 
-                <article class="stat-card">
-                    <p>Run &amp; bike</p>
-                    <h2 id="total-distance">0 km</h2>
-                </article>
+                <div class="stat-card">
+                    <span class="stat-icon">🏃</span>
+                    <p>Running Distance</p>
+                    <h3 id="stats-running">0 km</h3>
+                </div>
 
-                <article class="stat-card">
-                    <p>Swimming</p>
-                    <h2 id="total-swimming">0 m</h2>
-                </article>
+                <div class="stat-card">
+                    <span class="stat-icon">🚴</span>
+                    <p>Cycling Distance</p>
+                    <h3 id="stats-cycling">0 km</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🏊</span>
+                    <p>Swimming Distance</p>
+                    <h3 id="stats-swimming">0 m</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🏋️</span>
+                    <p>Gym Sessions</p>
+                    <h3 id="stats-gym">0</h3>
+                </div>
 
             </div>
-        </section>
 
-        <button class="primary-button" id="add-workout-btn">
-            + Add Workout
-        </button>
-
-        <section class="recent-activity">
-            <h3>Recent activity</h3>
-
-            <div class="empty-state" id="recent-workouts">
-                <p>No workouts yet</p>
-                <small>Record your first training session.</small>
-            </div>
         </section>
 
     </main>
 
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================== -->
+
     <nav class="bottom-nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="dashboard">
-            Home
+
+        <button type="button"
+            class="nav-item active"
+            data-view="dashboard"
+            aria-current="page">
+
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+
         </button>
 
-        <button class="nav-item" data-view="workouts">
-            Workouts
+
+        <button type="button"
+            class="nav-item"
+            data-view="workouts">
+
+            <span class="nav-icon">💪</span>
+            <span>Workouts</span>
+
         </button>
 
-        <button class="nav-item" data-view="statistics">
-            Statistics
+
+        <button type="button"
+            class="nav-item"
+            data-view="statistics">
+
+            <span class="nav-icon">📊</span>
+            <span>Statistics</span>
+
         </button>
+
     </nav>
 
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/workouts.js"></script>
     <script src="js/app.js"></script>
 
 </body>
+
 </html>

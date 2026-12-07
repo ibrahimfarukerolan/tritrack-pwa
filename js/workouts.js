@@ -2,6 +2,7 @@
 // TRITRACK WORKOUT MANAGEMENT
 // =================================
 
+// Supported sport types
 const SPORT_TYPES = {
     running: {
         name: "Running",
@@ -25,18 +26,69 @@ const SPORT_TYPES = {
     }
 };
 
-// CREATE
+// =================================
+// LOCATION VALIDATION
+// =================================
+
+function normalizeLocation(location) {
+    if (!location) {
+        return null;
+    }
+
+    const {
+        latitude,
+        longitude,
+        accuracy,
+        timestamp
+    } = location;
+
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        !Number.isFinite(accuracy) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180 ||
+        accuracy < 0 ||
+        typeof timestamp !== "string" ||
+        !Number.isFinite(Date.parse(timestamp))
+    ) {
+        throw new Error("Invalid workout location.");
+    }
+
+    return {
+        latitude,
+        longitude,
+        accuracy,
+        timestamp
+    };
+}
+
+// =================================
+// CREATE WORKOUT
+// =================================
+
 async function createWorkout(data) {
     const workout = {
         id: crypto.randomUUID(),
+
         sport: data.sport,
+
         date: data.date,
+
         duration: Number(data.duration),
+
         distance: data.sport === "gym"
             ? 0
             : Number(data.distance || 0),
+
         notes: data.notes || "",
+
+        location: normalizeLocation(data.location),
+
         createdAt: new Date().toISOString(),
+
         updatedAt: null
     };
 
@@ -45,7 +97,10 @@ async function createWorkout(data) {
     return workout;
 }
 
-// SORT
+// =================================
+// SORT WORKOUTS
+// =================================
+
 function sortWorkouts(workouts) {
     return [...workouts].sort((a, b) => {
         return b.date.localeCompare(a.date)
@@ -53,19 +108,28 @@ function sortWorkouts(workouts) {
     });
 }
 
-// READ ALL
+// =================================
+// READ ALL WORKOUTS
+// =================================
+
 async function getAllWorkouts() {
     const workouts = await dbGetAllWorkouts();
 
     return sortWorkouts(workouts);
 }
 
-// READ BY ID
+// =================================
+// READ WORKOUT BY ID
+// =================================
+
 async function getWorkoutById(id) {
     return await dbGetWorkoutById(id);
 }
 
-// UPDATE
+// =================================
+// UPDATE WORKOUT
+// =================================
+
 async function updateWorkout(id, data) {
     const workout = await getWorkoutById(id);
 
@@ -75,13 +139,23 @@ async function updateWorkout(id, data) {
 
     const updatedWorkout = {
         ...workout,
+
         sport: data.sport,
+
         date: data.date,
+
         duration: Number(data.duration),
+
         distance: data.sport === "gym"
             ? 0
             : Number(data.distance || 0),
+
         notes: data.notes || "",
+
+        location: Object.hasOwn(data, "location")
+            ? normalizeLocation(data.location)
+            : normalizeLocation(workout.location),
+
         updatedAt: new Date().toISOString()
     };
 
@@ -90,7 +164,10 @@ async function updateWorkout(id, data) {
     return updatedWorkout;
 }
 
-// DELETE
+// =================================
+// DELETE WORKOUT
+// =================================
+
 async function deleteWorkout(id) {
     const workout = await getWorkoutById(id);
 
@@ -103,20 +180,28 @@ async function deleteWorkout(id) {
     return true;
 }
 
-// FILTER
+// =================================
+// FILTER WORKOUTS
+// =================================
+
 async function filterWorkouts(sport) {
     if (sport === "all") {
         return await getAllWorkouts();
     }
 
-    const workouts = await dbGetWorkoutsBySport(sport);
+    const workouts =
+        await dbGetWorkoutsBySport(sport);
 
     return sortWorkouts(workouts);
 }
 
+// =================================
 // FORMAT DURATION
+// =================================
+
 function formatDuration(minutes) {
     const hours = Math.floor(minutes / 60);
+
     const remainingMinutes = minutes % 60;
 
     if (hours === 0) {
@@ -130,7 +215,10 @@ function formatDuration(minutes) {
     return `${hours} h ${remainingMinutes} min`;
 }
 
+// =================================
 // FORMAT DISTANCE
+// =================================
+
 function formatDistance(workout) {
     if (workout.sport === "gym") {
         return "—";

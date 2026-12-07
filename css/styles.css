@@ -28,7 +28,9 @@ body {
     background-color: var(--background);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+    padding-bottom: calc(
+        90px + env(safe-area-inset-bottom)
+    );
     color-scheme: dark;
 }
 
@@ -48,8 +50,12 @@ button:disabled {
     cursor: not-allowed;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* =================================
-   HEADER
+   APPLICATION HEADER
 ================================= */
 
 .app-header {
@@ -127,6 +133,11 @@ button:disabled {
     margin-bottom: 20px;
 }
 
+.section-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
 /* =================================
    DASHBOARD
 ================================= */
@@ -161,7 +172,8 @@ button:disabled {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -198,7 +210,7 @@ button:disabled {
 }
 
 /* =================================
-   BUTTONS
+   PRIMARY BUTTON
 ================================= */
 
 .primary-button {
@@ -218,6 +230,10 @@ button:disabled {
     opacity: 0.85;
 }
 
+/* =================================
+   SECONDARY BUTTON
+================================= */
+
 .secondary-button,
 #cancel-workout-btn,
 #back-to-history-btn {
@@ -232,11 +248,15 @@ button:disabled {
     transition: border-color 0.2s;
 }
 
-.secondary-button:hover,
+.secondary-button:hover:not(:disabled),
 #cancel-workout-btn:hover,
 #back-to-history-btn:hover {
     border-color: var(--primary);
 }
+
+/* =================================
+   DANGER BUTTON
+================================= */
 
 .danger-button {
     width: 100%;
@@ -250,7 +270,7 @@ button:disabled {
     transition: background 0.2s;
 }
 
-.danger-button:hover {
+.danger-button:hover:not(:disabled) {
     background: rgba(239, 68, 68, 0.1);
 }
 
@@ -489,7 +509,8 @@ button:disabled {
 
 .detail-metrics {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 24px;
 }
@@ -550,7 +571,8 @@ button:disabled {
 .statistics-grid,
 .sport-stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 24px;
 }
@@ -576,6 +598,107 @@ button:disabled {
 }
 
 /* =================================
+   NATIVE DEVICE FEATURES
+================================= */
+
+.native-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.native-feature-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.native-feature-header h3 {
+    font-size: 16px;
+}
+
+.optional-label {
+    color: var(--muted);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.feature-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.feature-status {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.feature-status:empty {
+    display: none;
+}
+
+.feature-status.success {
+    color: var(--success);
+}
+
+.feature-status.error {
+    color: var(--danger);
+}
+
+/* =================================
+   GEOLOCATION PREVIEW
+================================= */
+
+.location-preview {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.location-preview[hidden] {
+    display: none;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.location-info span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.location-info strong {
+    color: var(--primary);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#capture-location-btn {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+#capture-location-btn:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.08);
+}
+
+#remove-location-btn {
+    font-size: 13px;
+}
+
+/* =================================
    BOTTOM NAVIGATION
 ================================= */
 
@@ -589,7 +712,9 @@ button:disabled {
     background-color: var(--background);
     border-top: 1px solid var(--border);
     padding: 16px 10px;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    padding-bottom: calc(
+        16px + env(safe-area-inset-bottom)
+    );
     z-index: 100;
 }
 
@@ -624,12 +749,14 @@ textarea:focus-visible {
 ================================= */
 
 @media (min-width: 768px) {
+
     .app-header {
         padding: 20px 40px;
     }
 
     .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
     }
 
     .container {
@@ -657,6 +784,7 @@ textarea:focus-visible {
 ================================= */
 
 @media (max-width: 360px) {
+
     .container {
         padding: 20px 12px;
     }
@@ -696,6 +824,14 @@ textarea:focus-visible {
     .detail-card,
     .workout-form {
         padding: 16px;
+    }
+
+    .native-feature {
+        padding: 12px;
+    }
+
+    .native-feature-header h3 {
+        font-size: 14px;
     }
 
     .nav-item {

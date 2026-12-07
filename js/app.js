@@ -7,6 +7,9 @@ let editingWorkoutId = null;
 let selectedWorkoutId = null;
 let isSaving = false;
 let navigationVersion = 0;
+let capturedLocation = null;
+let locationRequestVersion = 0;
+let isCapturingLocation = false;
 
 // DOM elements
 const workoutForm = document.getElementById("workout-form");
@@ -17,6 +20,67 @@ const distanceInput = document.getElementById("distance");
 const notesInput = document.getElementById("notes");
 const sportFilter = document.getElementById("sport-filter");
 const saveButton = document.getElementById("save-workout-btn");
+
+// Geolocation controls
+const captureLocationButton = document.getElementById("capture-location-btn");
+const removeLocationButton = document.getElementById("remove-location-btn");
+const locationStatus = document.getElementById("location-status");
+const locationPreview = document.getElementById("location-preview");
+
+function setLocationStatus(message = "", type = "") {
+    locationStatus.textContent = message;
+    locationStatus.className = "feature-status" + (type ? ` ${type}` : "");
+}
+
+function renderLocationPreview() {
+    locationPreview.hidden = !capturedLocation;
+    document.getElementById("location-coordinates").textContent =
+        capturedLocation ? formatLocation(capturedLocation) : "—";
+    document.getElementById("location-accuracy").textContent =
+        capturedLocation ? formatLocationAccuracy(capturedLocation) : "—";
+    captureLocationButton.disabled = isCapturingLocation || isSaving;
+    removeLocationButton.disabled = isSaving;
+    saveButton.disabled = isCapturingLocation || isSaving;
+    captureLocationButton.textContent = isCapturingLocation
+        ? "Capturing location..." : "📍 Capture Location";
+}
+
+function resetLocation(location = null) {
+    locationRequestVersion++;
+    isCapturingLocation = false;
+    capturedLocation = location;
+    setLocationStatus();
+    renderLocationPreview();
+}
+
+captureLocationButton.addEventListener("click", async () => {
+    if (isCapturingLocation || isSaving) return;
+    const request = ++locationRequestVersion;
+    const version = navigationVersion;
+    isCapturingLocation = true;
+    setLocationStatus("Retrieving your current location...");
+    renderLocationPreview();
+    try {
+        const location = await getCurrentLocation();
+        if (request !== locationRequestVersion || version !== navigationVersion) return;
+        capturedLocation = normalizeLocation(location);
+        setLocationStatus("Location captured successfully.", "success");
+    } catch (error) {
+        if (request !== locationRequestVersion || version !== navigationVersion) return;
+        setLocationStatus(error.message || "Unable to capture location.", "error");
+    } finally {
+        if (request === locationRequestVersion && version === navigationVersion) {
+            isCapturingLocation = false;
+            renderLocationPreview();
+        }
+    }
+});
+
+removeLocationButton.addEventListener("click", () => {
+    if (isSaving) return;
+    resetLocation();
+    setLocationStatus("Location removed.");
+});
 
 // =================================
 // ERROR HANDLING
@@ -52,6 +116,8 @@ window.addEventListener("offline", updateConnectionStatus);
 
 async function showView(viewName) {
     const version = ++navigationVersion;
+
+    if (viewName !== "add-workout") resetLocation();
 
     document.querySelectorAll(".view").forEach(view => {
         view.classList.remove("active-view");
@@ -153,6 +219,7 @@ sportInput.addEventListener("change", () => {
 // Open empty workout form
 function openAddWorkout() {
     editingWorkoutId = null;
+    resetLocation();
 
     workoutForm.reset();
     setDefaultDate();
@@ -190,6 +257,7 @@ async function openEditWorkout(id) {
         durationInput.value = workout.duration;
         distanceInput.value = workout.distance;
         notesInput.value = workout.notes;
+        resetLocation(workout.location ?? null);
 
         updateDistanceField();
 
@@ -209,7 +277,7 @@ async function openEditWorkout(id) {
 workoutForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    if (isSaving) {
+    if (isSaving || isCapturingLocation) {
         return;
     }
 
@@ -220,7 +288,8 @@ workoutForm.addEventListener("submit", async event => {
         distance: sportInput.value === "gym"
             ? 0
             : Number(distanceInput.value || 0),
-        notes: notesInput.value.trim()
+        notes: notesInput.value.trim(),
+        location: capturedLocation
     };
 
     // Validate workout data
@@ -250,7 +319,7 @@ workoutForm.addEventListener("submit", async event => {
     const version = navigationVersion;
 
     isSaving = true;
-    saveButton.disabled = true;
+    renderLocationPreview();
     saveButton.textContent = "Saving...";
 
     try {
@@ -277,7 +346,7 @@ workoutForm.addEventListener("submit", async event => {
 
     } finally {
         isSaving = false;
-        saveButton.disabled = false;
+        renderLocationPreview();
 
         saveButton.textContent = editingWorkoutId
             ? "Update Workout"
@@ -467,6 +536,14 @@ async function openWorkoutDetails(id) {
                         )}
                     </p>
 
+                </div>
+
+                <div class="workout-notes">
+                    <h3>📍 Workout Location</h3>
+                    ${workout.location ? `
+                        <p>Coordinates: ${escapeHTML(formatLocation(workout.location))}</p>
+                        <p>Accuracy: ${escapeHTML(formatLocationAccuracy(workout.location))}</p>
+                    ` : "<p>No location recorded.</p>"}
                 </div>
 
                 <div class="detail-actions">

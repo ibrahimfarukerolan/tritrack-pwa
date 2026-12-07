@@ -24,7 +24,7 @@
     <header class="app-header">
 
         <div class="logo">
-            <h1>TriTrack</h1>
+            <h1>Tri<span>Track</span></h1>
             <p>Fitness & Triathlon Companion</p>
         </div>
 
@@ -38,12 +38,13 @@
 
     </header>
 
+    <!-- MAIN APPLICATION -->
 
     <main class="container">
 
-        <!-- =========================
+        <!-- =================================
              DASHBOARD VIEW
-        ========================== -->
+        ================================== -->
 
         <section id="dashboard-view"
             class="view active-view">
@@ -52,109 +53,142 @@
 
                 <h2>Welcome, Athlete!</h2>
 
-                <p>Track your training. Improve your performance.</p>
+                <p>
+                    Track your training.
+                    Improve your performance.
+                </p>
 
             </div>
 
-
-            <section class="summary-section">
+            <div class="summary-section">
 
                 <h2>Weekly Summary</h2>
 
                 <div class="stats-grid">
 
                     <div class="stat-card">
+
                         <span class="stat-icon">🏆</span>
+
                         <p>Total Workouts</p>
+
                         <h3 id="total-workouts">0</h3>
+
                     </div>
 
                     <div class="stat-card">
+
                         <span class="stat-icon">⏱️</span>
+
                         <p>Total Duration</p>
+
                         <h3 id="total-duration">0 min</h3>
+
                     </div>
 
                     <div class="stat-card">
+
                         <span class="stat-icon">📍</span>
+
                         <p>Total Distance</p>
+
                         <h3 id="total-distance">0 km</h3>
+
                     </div>
 
                     <div class="stat-card">
+
                         <span class="stat-icon">🏊</span>
+
                         <p>Swimming Distance</p>
+
                         <h3 id="total-swimming">0 m</h3>
+
                     </div>
 
                 </div>
 
-            </section>
-
+            </div>
 
             <button type="button"
-                class="primary-button"
-                id="add-workout-btn">
+                id="add-workout-btn"
+                class="primary-button">
 
                 + Add Workout
 
             </button>
 
-
-            <section class="recent-section">
+            <div class="recent-section">
 
                 <h2>Recent Workouts</h2>
 
                 <div id="recent-workouts">
 
                     <div class="empty-state">
+
                         <p>No workouts recorded yet.</p>
-                        <p>Start tracking your training today!</p>
+
                     </div>
 
                 </div>
 
-            </section>
+            </div>
 
         </section>
 
-
-        <!-- =========================
+        <!-- =================================
              ADD / EDIT WORKOUT VIEW
-        ========================== -->
+        ================================== -->
 
-        <section id="add-workout-view" class="view">
+        <section id="add-workout-view"
+            class="view">
 
-            <h2 id="workout-form-title">Add Workout</h2>
+            <h2 id="workout-form-title">
+                Add Workout
+            </h2>
 
-            <form id="workout-form" class="workout-form">
+            <form id="workout-form"
+                class="workout-form">
 
                 <!-- Sport Type -->
 
                 <div class="form-group">
 
-                    <label for="sport">Sport Type</label>
+                    <label for="sport">
+                        Sport Type
+                    </label>
 
-                    <select id="sport" name="sport" required>
+                    <select id="sport"
+                        name="sport"
+                        required>
 
-                        <option value="running">🏃 Running</option>
+                        <option value="running">
+                            🏃 Running
+                        </option>
 
-                        <option value="cycling">🚴 Cycling</option>
+                        <option value="cycling">
+                            🚴 Cycling
+                        </option>
 
-                        <option value="swimming">🏊 Swimming</option>
+                        <option value="swimming">
+                            🏊 Swimming
+                        </option>
 
-                        <option value="gym">🏋️ Gym</option>
+                        <option value="gym">
+                            🏋️ Gym
+                        </option>
 
                     </select>
 
                 </div>
 
-
                 <!-- Workout Date -->
 
                 <div class="form-group">
 
-                    <label for="workout-date">Workout Date</label>
+                    <label for="workout-date">
+                        Workout Date
+                    </label>
 
                     <input type="date"
                         id="workout-date"
@@ -163,12 +197,13 @@
 
                 </div>
 
-
-                <!-- Duration -->
+                <!-- Workout Duration -->
 
                 <div class="form-group">
 
-                    <label for="duration">Duration (minutes)</label>
+                    <label for="duration">
+                        Duration (minutes)
+                    </label>
 
                     <input type="number"
                         id="duration"
@@ -180,13 +215,16 @@
 
                 </div>
 
+                <!-- Workout Distance -->
 
-                <!-- Distance -->
+                <div class="form-group"
+                    id="distance-group">
 
-                <div class="form-group" id="distance-group">
+                    <label for="distance"
+                        id="distance-label">
 
-                    <label for="distance" id="distance-label">
                         Distance (km)
+
                     </label>
 
                     <input type="number"
@@ -199,12 +237,13 @@
 
                 </div>
 
-
-                <!-- Notes -->
+                <!-- Workout Notes -->
 
                 <div class="form-group">
 
-                    <label for="notes">Notes (Optional)</label>
+                    <label for="notes">
+                        Notes (Optional)
+                    </label>
 
                     <textarea id="notes"
                         name="notes"
@@ -213,59 +252,142 @@
 
                 </div>
 
+                <!-- =================================
+                     NATIVE FEATURE: GEOLOCATION
+                ================================== -->
 
-                <!-- Form Buttons -->
+                <div class="native-feature">
 
-                <button type="submit"
-                    class="primary-button"
-                    id="save-workout-btn">
+                    <div class="native-feature-header">
 
-                    Save Workout
+                        <h3>📍 Workout Location</h3>
 
-                </button>
+                        <span class="optional-label">
+                            Optional
+                        </span>
 
+                    </div>
 
-                <button type="button"
-                    class="secondary-button"
-                    id="cancel-workout-btn">
+                    <p class="feature-description">
 
-                    Cancel
+                        Attach your current location
+                        to this workout.
 
-                </button>
+                    </p>
+
+                    <button type="button"
+                        id="capture-location-btn"
+                        class="secondary-button">
+
+                        📍 Capture Location
+
+                    </button>
+
+                    <p id="location-status"
+                        class="feature-status"
+                        role="status"
+                        aria-live="polite"></p>
+
+                    <!-- Captured Location Preview -->
+
+                    <div id="location-preview"
+                        class="location-preview"
+                        hidden>
+
+                        <div class="location-info">
+
+                            <span>Coordinates</span>
+
+                            <strong id="location-coordinates">
+                                —
+                            </strong>
+
+                            <span>Accuracy</span>
+
+                            <strong id="location-accuracy">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <button type="button"
+                            id="remove-location-btn"
+                            class="danger-button">
+
+                            Remove Location
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Form Actions -->
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                        id="save-workout-btn"
+                        class="primary-button">
+
+                        Save Workout
+
+                    </button>
+
+                    <button type="button"
+                        id="cancel-workout-btn"
+                        class="secondary-button">
+
+                        Cancel
+
+                    </button>
+
+                </div>
 
             </form>
 
         </section>
 
-
-        <!-- =========================
+        <!-- =================================
              WORKOUT HISTORY VIEW
-        ========================== -->
+        ================================== -->
 
-        <section id="workouts-view" class="view">
+        <section id="workouts-view"
+            class="view">
 
             <h2>Workout History</h2>
 
-            <div class="form-group">
+            <div class="filter-group">
 
-                <label for="sport-filter">Filter by Sport</label>
+                <label for="sport-filter">
+                    Filter by Sport
+                </label>
 
                 <select id="sport-filter">
 
-                    <option value="all">All Sports</option>
+                    <option value="all">
+                        All Sports
+                    </option>
 
-                    <option value="running">🏃 Running</option>
+                    <option value="running">
+                        🏃 Running
+                    </option>
 
-                    <option value="cycling">🚴 Cycling</option>
+                    <option value="cycling">
+                        🚴 Cycling
+                    </option>
 
-                    <option value="swimming">🏊 Swimming</option>
+                    <option value="swimming">
+                        🏊 Swimming
+                    </option>
 
-                    <option value="gym">🏋️ Gym</option>
+                    <option value="gym">
+                        🏋️ Gym
+                    </option>
 
                 </select>
 
             </div>
-
 
             <div id="workout-list">
 
@@ -273,16 +395,18 @@
 
                     <p>No workouts found.</p>
 
-                    <p>Add a workout to start tracking your training.</p>
+                    <p>
+                        Add a workout to start
+                        tracking your training.
+                    </p>
 
                 </div>
 
             </div>
 
-
             <button type="button"
-                class="primary-button"
-                id="history-add-btn">
+                id="history-add-btn"
+                class="primary-button">
 
                 + Add Workout
 
@@ -290,27 +414,24 @@
 
         </section>
 
-
-        <!-- =========================
+        <!-- =================================
              WORKOUT DETAILS VIEW
-        ========================== -->
+        ================================== -->
 
-        <section id="details-view" class="view">
+        <section id="details-view"
+            class="view">
 
             <h2>Workout Details</h2>
 
             <div id="workout-details">
 
-                <div class="empty-state">
-                    <p>No workout selected.</p>
-                </div>
+                <!-- Generated dynamically by JavaScript -->
 
             </div>
 
-
             <button type="button"
-                class="secondary-button"
-                id="back-to-history-btn">
+                id="back-to-history-btn"
+                class="secondary-button">
 
                 ← Back to History
 
@@ -318,53 +439,83 @@
 
         </section>
 
-
-        <!-- =========================
+        <!-- =================================
              STATISTICS VIEW
-        ========================== -->
+        ================================== -->
 
-        <section id="statistics-view" class="view">
+        <section id="statistics-view"
+            class="view">
 
             <h2>Training Statistics</h2>
 
-            <p>Monitor your overall training performance.</p>
-
-            <div class="stats-grid">
+            <div class="statistics-grid">
 
                 <div class="stat-card">
+
                     <span class="stat-icon">🏆</span>
+
                     <p>Total Workouts</p>
+
                     <h3 id="stats-workouts">0</h3>
+
                 </div>
 
                 <div class="stat-card">
+
                     <span class="stat-icon">⏱️</span>
+
                     <p>Total Duration</p>
+
                     <h3 id="stats-duration">0 min</h3>
+
                 </div>
 
+            </div>
+
+            <h3 class="section-title">
+                Sport Breakdown
+            </h3>
+
+            <div class="sport-stats-grid">
+
                 <div class="stat-card">
+
                     <span class="stat-icon">🏃</span>
-                    <p>Running Distance</p>
+
+                    <p>Running</p>
+
                     <h3 id="stats-running">0 km</h3>
+
                 </div>
 
                 <div class="stat-card">
+
                     <span class="stat-icon">🚴</span>
-                    <p>Cycling Distance</p>
+
+                    <p>Cycling</p>
+
                     <h3 id="stats-cycling">0 km</h3>
+
                 </div>
 
                 <div class="stat-card">
+
                     <span class="stat-icon">🏊</span>
-                    <p>Swimming Distance</p>
+
+                    <p>Swimming</p>
+
                     <h3 id="stats-swimming">0 m</h3>
+
                 </div>
 
                 <div class="stat-card">
+
                     <span class="stat-icon">🏋️</span>
+
                     <p>Gym Sessions</p>
+
                     <h3 id="stats-gym">0</h3>
+
                 </div>
 
             </div>
@@ -373,50 +524,50 @@
 
     </main>
 
-
-    <!-- =========================
+    <!-- =================================
          BOTTOM NAVIGATION
-    ========================== -->
+    ================================== -->
 
-    <nav class="bottom-nav" aria-label="Main navigation">
+    <nav class="bottom-nav"
+        aria-label="Main navigation">
 
         <button type="button"
             class="nav-item active"
             data-view="dashboard"
             aria-current="page">
 
-            <span class="nav-icon">🏠</span>
-            <span>Home</span>
+            🏠 Home
 
         </button>
-
 
         <button type="button"
             class="nav-item"
             data-view="workouts">
 
-            <span class="nav-icon">💪</span>
-            <span>Workouts</span>
+            💪 Workouts
 
         </button>
-
 
         <button type="button"
             class="nav-item"
             data-view="statistics">
 
-            <span class="nav-icon">📊</span>
-            <span>Statistics</span>
+            📊 Statistics
 
         </button>
 
     </nav>
 
-
-    <!-- JAVASCRIPT FILES -->
+    <!-- =================================
+         JAVASCRIPT FILES
+    ================================== -->
 
     <script src="js/database.js"></script>
+
     <script src="js/workouts.js"></script>
+
+    <script src="js/geolocation.js"></script>
+
     <script src="js/app.js"></script>
 
 </body>

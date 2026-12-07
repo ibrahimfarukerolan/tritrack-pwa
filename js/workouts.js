@@ -1,8 +1,7 @@
+// =================================
+// TRITRACK WORKOUT MANAGEMENT
+// =================================
 
-// Temporary workout storage
-let workouts = [];
-
-// Supported sport types
 const SPORT_TYPES = {
     running: {
         name: "Running",
@@ -26,8 +25,8 @@ const SPORT_TYPES = {
     }
 };
 
-// CREATE — Add a new workout
-function createWorkout(data) {
+// CREATE
+async function createWorkout(data) {
     const workout = {
         id: crypto.randomUUID(),
         sport: data.sport,
@@ -41,70 +40,81 @@ function createWorkout(data) {
         updatedAt: null
     };
 
-    workouts.push(workout);
+    await dbAddWorkout(workout);
 
     return workout;
 }
 
-// READ — Get all workouts
-function getAllWorkouts() {
+// SORT
+function sortWorkouts(workouts) {
     return [...workouts].sort((a, b) => {
         return b.date.localeCompare(a.date)
             || b.createdAt.localeCompare(a.createdAt);
     });
 }
 
-// READ — Get a specific workout
-function getWorkoutById(id) {
-    return workouts.find(workout => workout.id === id);
+// READ ALL
+async function getAllWorkouts() {
+    const workouts = await dbGetAllWorkouts();
+
+    return sortWorkouts(workouts);
 }
 
-// UPDATE — Edit an existing workout
-function updateWorkout(id, data) {
-    const workout = getWorkoutById(id);
+// READ BY ID
+async function getWorkoutById(id) {
+    return await dbGetWorkoutById(id);
+}
+
+// UPDATE
+async function updateWorkout(id, data) {
+    const workout = await getWorkoutById(id);
 
     if (!workout) {
         return null;
     }
 
-    workout.sport = data.sport;
-    workout.date = data.date;
-    workout.duration = Number(data.duration);
-    workout.distance = data.sport === "gym"
-        ? 0
-        : Number(data.distance || 0);
-    workout.notes = data.notes || "";
-    workout.updatedAt = new Date().toISOString();
+    const updatedWorkout = {
+        ...workout,
+        sport: data.sport,
+        date: data.date,
+        duration: Number(data.duration),
+        distance: data.sport === "gym"
+            ? 0
+            : Number(data.distance || 0),
+        notes: data.notes || "",
+        updatedAt: new Date().toISOString()
+    };
 
-    return workout;
+    await dbUpdateWorkout(updatedWorkout);
+
+    return updatedWorkout;
 }
 
-// DELETE — Remove a workout
-function deleteWorkout(id) {
-    const index = workouts.findIndex(
-        workout => workout.id === id
-    );
+// DELETE
+async function deleteWorkout(id) {
+    const workout = await getWorkoutById(id);
 
-    if (index === -1) {
+    if (!workout) {
         return false;
     }
 
-    workouts.splice(index, 1);
+    await dbDeleteWorkout(id);
 
     return true;
 }
 
-// FILTER — Get workouts by sport
-function filterWorkouts(sport) {
+// FILTER
+async function filterWorkouts(sport) {
     if (sport === "all") {
-        return getAllWorkouts();
+        return await getAllWorkouts();
     }
 
-    return getAllWorkouts().filter(
-        workout => workout.sport === sport
-    );
+    const workouts = await dbGetWorkoutsBySport(sport);
+
+    return sortWorkouts(workouts);
 }
-// Format workout duration
+
+// FORMAT DURATION
 function formatDuration(minutes) {
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
@@ -120,7 +130,7 @@ function formatDuration(minutes) {
     return `${hours} h ${remainingMinutes} min`;
 }
 
-// Format workout distance
+// FORMAT DISTANCE
 function formatDistance(workout) {
     if (workout.sport === "gym") {
         return "—";

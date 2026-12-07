@@ -1,4 +1,7 @@
-/* Global variables */
+/* =================================
+   GLOBAL VARIABLES
+================================= */
+
 :root {
     --background: #080e18;
     --surface: #172233;
@@ -10,7 +13,10 @@
     --danger: #ef4444;
 }
 
-/* Reset */
+/* =================================
+   RESET
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -22,19 +28,35 @@ body {
     background-color: var(--background);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 90px;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+    color-scheme: dark;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
 
 button {
-    font: inherit;
     cursor: pointer;
 }
 
-/* Header */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =================================
+   HEADER
+================================= */
+
 .app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 20px;
     border-bottom: 1px solid var(--border);
 }
@@ -48,13 +70,23 @@ button {
     color: var(--text);
 }
 
-/* Connection status */
+.logo p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* =================================
+   CONNECTION STATUS
+================================= */
+
 .connection-status {
     display: flex;
     align-items: center;
     gap: 6px;
     color: var(--success);
     font-size: 13px;
+    flex-shrink: 0;
 }
 
 .status-dot {
@@ -64,35 +96,65 @@ button {
     background-color: currentColor;
 }
 
+.connection-status.online {
+    color: var(--success);
+}
+
 .connection-status.offline {
     color: var(--danger);
 }
 
-/* Main container */
+/* =================================
+   MAIN CONTAINER AND VIEWS
+================================= */
+
 .container {
     max-width: 800px;
     margin: 0 auto;
     padding: 24px 20px;
 }
 
-/* Welcome section */
-.welcome {
+.view {
+    display: none;
+}
+
+.view.active-view {
+    display: block;
+}
+
+.view > h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   DASHBOARD
+================================= */
+
+.welcome,
+.welcome-section {
     margin-bottom: 28px;
 }
 
-.welcome h2 {
+.welcome h2,
+.welcome-section h2 {
     font-size: 26px;
     margin-bottom: 8px;
 }
 
-.welcome p {
+.welcome p,
+.welcome-section p {
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.5;
 }
 
-/* Weekly summary */
 .summary h3,
-.recent-activity h3 {
+.recent-activity h3,
+.summary-section > h2,
+.summary-section > h3,
+.recent-section > h2,
+.recent-section > h3 {
     font-size: 18px;
     margin-bottom: 15px;
 }
@@ -108,6 +170,13 @@ button {
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 18px;
+    min-width: 0;
+}
+
+.stat-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
 }
 
 .stat-card p {
@@ -116,11 +185,22 @@ button {
     margin-bottom: 12px;
 }
 
-.stat-card h2 {
-    font-size: 25px;
+.stat-card h2,
+.stat-card h3 {
+    font-size: 23px;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
-/* Primary button */
+.recent-section,
+.recent-activity {
+    margin-top: 8px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
 .primary-button {
     width: 100%;
     padding: 15px;
@@ -134,11 +214,124 @@ button {
     transition: opacity 0.2s;
 }
 
-.primary-button:hover {
+.primary-button:hover:not(:disabled) {
     opacity: 0.85;
 }
 
-/* Recent activity */
+.secondary-button,
+#cancel-workout-btn,
+#back-to-history-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    transition: border-color 0.2s;
+}
+
+.secondary-button:hover,
+#cancel-workout-btn:hover,
+#back-to-history-btn:hover {
+    border-color: var(--primary);
+}
+
+.danger-button {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--danger);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.danger-button:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* =================================
+   WORKOUT FORM
+================================= */
+
+.workout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.workout-form label {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.workout-form input,
+.workout-form select,
+.workout-form textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.workout-form input:focus,
+.workout-form select:focus,
+.workout-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.workout-form input::placeholder,
+.workout-form textarea::placeholder {
+    color: var(--muted);
+}
+
+.workout-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.workout-form .primary-button {
+    margin: 8px 0 0;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#cancel-workout-btn {
+    margin-top: 4px;
+}
+
+/* =================================
+   EMPTY STATES
+================================= */
+
 .empty-state {
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -150,6 +343,11 @@ button {
 .empty-state p {
     color: var(--muted);
     margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.empty-state p:last-child {
+    margin-bottom: 0;
 }
 
 .empty-state small {
@@ -157,57 +355,37 @@ button {
     font-size: 12px;
 }
 
-/* Bottom navigation */
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+/* =================================
+   WORKOUT HISTORY
+================================= */
+
+#workout-list,
+#recent-workouts {
     display: flex;
-    justify-content: space-around;
-    background-color: var(--background);
-    border-top: 1px solid var(--border);
-    padding: 16px 10px;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    gap: 12px;
 }
 
-.nav-item {
-    background: none;
-    border: none;
+#workouts-view label {
+    display: block;
     color: var(--muted);
     font-size: 14px;
-    padding: 8px;
+    margin-bottom: 8px;
 }
 
-.nav-item.active {
-    color: var(--primary);
-    font-weight: bold;
+#sport-filter {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 16px;
 }
-
-/* Keyboard accessibility */
-button:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 4px;
-}
-
-/* Desktop responsiveness */
-@media (min-width: 768px) {
-    .app-header {
-        padding: 20px 40px;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .container {
-        padding-top: 40px;
-    }
-}
-
 
 /* =================================
-   WORKOUT MANAGEMENT
+   WORKOUT CARDS
 ================================= */
 
 .workout-card {
@@ -216,19 +394,16 @@ button:focus-visible {
     gap: 12px;
     width: 100%;
     padding: 16px;
-    margin-bottom: 12px;
-    background: #172233;
-    border: 1px solid #243449;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
-    color: #f8fafc;
+    color: var(--text);
     text-align: left;
-    font: inherit;
-    cursor: pointer;
     transition: border-color 0.2s;
 }
 
 .workout-card:hover {
-    border-color: #38bdf8;
+    border-color: var(--primary);
 }
 
 .workout-icon {
@@ -238,7 +413,7 @@ button:focus-visible {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
-    background: #243449;
+    background: var(--border);
     border-radius: 12px;
     font-size: 24px;
 }
@@ -255,7 +430,7 @@ button:focus-visible {
 
 .workout-info p {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--muted);
     margin: 0;
 }
 
@@ -273,11 +448,11 @@ button:focus-visible {
 
 .workout-metrics span {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--muted);
 }
 
 .workout-arrow {
-    color: #94a3b8;
+    color: var(--muted);
     font-size: 24px;
 }
 
@@ -287,8 +462,8 @@ button:focus-visible {
 
 .detail-card {
     padding: 24px;
-    background: #172233;
-    border: 1px solid #243449;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 16px;
     margin-bottom: 20px;
 }
@@ -309,12 +484,12 @@ button:focus-visible {
 }
 
 .detail-header p {
-    color: #94a3b8;
+    color: var(--muted);
 }
 
 .detail-metrics {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 24px;
 }
@@ -324,23 +499,24 @@ button:focus-visible {
     flex-direction: column;
     gap: 8px;
     padding: 16px;
-    background: #080e18;
+    background: var(--background);
     border-radius: 12px;
 }
 
 .detail-metric span {
-    color: #94a3b8;
+    color: var(--muted);
     font-size: 13px;
 }
 
 .detail-metric strong {
-    color: #38bdf8;
+    color: var(--primary);
     font-size: 20px;
+    overflow-wrap: anywhere;
 }
 
 .workout-notes {
     padding: 16px;
-    background: #080e18;
+    background: var(--background);
     border-radius: 12px;
     margin-bottom: 24px;
 }
@@ -351,7 +527,7 @@ button:focus-visible {
 }
 
 .workout-notes p {
-    color: #94a3b8;
+    color: var(--muted);
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -363,41 +539,149 @@ button:focus-visible {
     gap: 12px;
 }
 
-/* Delete button */
-
-.danger-button {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ef4444;
-    border-radius: 12px;
-    background: transparent;
-    color: #ef4444;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
+.detail-actions .primary-button {
+    margin: 0;
 }
 
-.danger-button:hover {
-    background: rgba(239, 68, 68, 0.1);
+/* =================================
+   STATISTICS VIEW
+================================= */
+
+.statistics-grid,
+.sport-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
-/* Sport filter */
+.statistics-card,
+.sport-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
 
-#sport-filter {
+.statistics-card h3,
+.sport-stat-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.statistics-card p,
+.sport-stat-card p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* =================================
+   BOTTOM NAVIGATION
+================================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    background: #172233;
-    border: 1px solid #243449;
-    border-radius: 10px;
-    color: #f8fafc;
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--background);
+    border-top: 1px solid var(--border);
+    padding: 16px 10px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 100;
+}
+
+.nav-item {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--muted);
     font-size: 14px;
+    padding: 8px;
 }
 
-/* Small screen responsiveness */
+.nav-item.active {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* =================================
+   DESKTOP RESPONSIVENESS
+================================= */
+
+@media (min-width: 768px) {
+    .app-header {
+        padding: 20px 40px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .container {
+        padding-top: 40px;
+    }
+
+    .detail-actions,
+    .form-actions {
+        flex-direction: row;
+    }
+
+    .detail-actions > button,
+    .form-actions > button {
+        flex: 1;
+    }
+
+    .form-actions .primary-button,
+    .form-actions #cancel-workout-btn {
+        margin: 0;
+    }
+}
+
+/* =================================
+   SMALL SCREEN RESPONSIVENESS
+================================= */
 
 @media (max-width: 360px) {
+    .container {
+        padding: 20px 12px;
+    }
+
+    .app-header {
+        padding: 16px 12px;
+    }
+
+    .app-header h1 {
+        font-size: 24px;
+    }
+
+    .logo p {
+        font-size: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card h2,
+    .stat-card h3 {
+        font-size: 20px;
+    }
+
     .workout-card {
         padding: 12px;
         gap: 8px;
@@ -409,7 +693,12 @@ button:focus-visible {
         font-size: 20px;
     }
 
-    .detail-card {
+    .detail-card,
+    .workout-form {
         padding: 16px;
+    }
+
+    .nav-item {
+        font-size: 12px;
     }
 }
